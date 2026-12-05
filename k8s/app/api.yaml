@@ -1,0 +1,146 @@
+# The stateless API service (cmd/server): the tier that scales out.
+apiVersion: v1
+kind: Service
+metadata: {name: polls-api, namespace: polls}
+spec:
+  selector: {app: polls-api}
+  ports:
+    - {name: http, port: 8080, targetPort: 8080}
+    - {name: grpc, port: 9090, targetPort: 9090}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: polls-api, namespace: polls}
+spec:
+  replicas: 2
+  revisionHistoryLimit: 2
+  selector: {matchLabels: {app: polls-api}}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0} # never below the current capacity during a rollout
+  template:
+    metadata:
+      labels: {app: polls-api}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "8080"}
+    spec:
+      # Spread replicas over both worker nodes: losing one node keeps half the pods.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: {matchLabels: {app: polls-api}}
+      nodeSelector: {tier: app}
+      # Must exceed drain-delay (5 s) + shutdown timeout (10 s).
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: api
+          image: polls-sis4:dev
+          imagePullPolicy: Never
+          command: [/server]
+          args:
+            - -redis=redis:6379
+            - -kafka=kafka-0.kafka.polls.svc.cluster.local:9092
+            - -pg-primary=postgres://postgres@postgres:5432/polls_app?sslmode=disable
+            - -pg-pool=4
+            - -l1-ttl=1s
+            - -l1-stale=30s
+          ports:
+            - {containerPort: 8080}
+            - {containerPort: 9090}
+          # requests = limits: Guaranteed QoS. One pod's capacity is then a fixed, measured
+          # number (README §8.1), and HPA utilization is a share of exactly that CPU.
+          resources:
+            requests: {cpu: "1", memory: 256Mi}
+            limits: {cpu: "1", memory: 256Mi}
+          env:
+            # Soft limit for the Go GC, below the container limit: the GC works harder
+            # before the kernel kills the pod (README §9.1: OOMKilled at 128 Mi without it).
+            - {name: GOMEMLIMIT, value: 200MiB}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8080}
+            periodSeconds: 2
+            failureThreshold: 1
+          # Generous: a pod at 100% CPU answers slowly but is not dead. A strict probe
+          # restarts busy pods and moves their load onto the others (a cascade).
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: polls-api, namespace: polls}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: polls-api}
+  minReplicas: 2   # one per worker node: a node failure never leaves zero pods
+  maxReplicas: 6   # README §9.7: beyond 6 the shared 10 CPUs are the limit, not the pod count
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 60} # README §8.1: 60% leaves 1.9x headroom before the latency knee
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0 # react to the first high sample
+      selectPolicy: Max
+      policies:
+        - {type: Percent, value: 100, periodSeconds: 15}
+        - {type: Pods, value: 2, periodSeconds: 15}
+    scaleDown:
+      stabilizationWindowSeconds: 60 # default 300 s; 60 s is enough to ride out a dip between waves
+      policies:
+        - {type: Pods, value: 1, periodSeconds: 30}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: polls-api, namespace: polls}
+spec:
+  minAvailable: 1 # a node drain evicts pods one by one, never all at once
+  selector: {matchLabels: {app: polls-api}}
+---
+# The Batch Aggregator Worker (cmd/worker).
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: polls-worker, namespace: polls}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  selector: {matchLabels: {app: polls-worker}}
+  template:
+    metadata:
+      labels: {app: polls-worker}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "9100"}
+    spec:
+      nodeSelector: {tier: app}
+      terminationGracePeriodSeconds: 15
+      containers:
+        - name: worker
+          image: polls-sis4:dev
+          imagePullPolicy: Never
+          command: [/worker]
+          args:
+            - -kafka=kafka-0.kafka.polls.svc.cluster.local:9092
+            - -pg-primary=postgres://postgres@postgres:5432/polls_app?sslmode=disable
+          ports: [{containerPort: 9100}]
+          resources:
+            requests: {cpu: 250m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+          livenessProbe:
+            httpGet: {path: /healthz, port: 9100}
+            periodSeconds: 10
+---
+# Workers scale on CPU between 1 and 3. The topic has 6 partitions, so up to 6 could consume
+# in parallel. Consumer lag would be the better signal (KEDA); see README §6.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: polls-worker, namespace: polls}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: polls-worker}
+  minReplicas: 1
+  maxReplicas: 3
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}

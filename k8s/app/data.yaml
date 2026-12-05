@@ -1,0 +1,148 @@
+# Stateful dependencies: PostgreSQL, Redis and Kafka, one instance each (see README, Limitations).
+# They are not autoscaled: they keep state, and in this design they are not the first
+# bottleneck (README, bottleneck analysis). Their CPU limits are fixed so that their share of
+# the 10 CPUs is known when the service scales.
+apiVersion: v1
+kind: Service
+metadata: {name: postgres, namespace: polls}
+spec:
+  clusterIP: None
+  selector: {app: postgres}
+  ports: [{name: pg, port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: postgres, namespace: polls}
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          env:
+            - {name: POSTGRES_HOST_AUTH_METHOD, value: trust} # lab only: no password, cluster-internal
+            - {name: POSTGRES_DB, value: polls_app}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          args: [-c, shared_buffers=256MB, -c, max_connections=200, -c, random_page_cost=1.1,
+                 -c, jit=off, -c, max_wal_size=2GB, -c, track_io_timing=on]
+          ports: [{containerPort: 5432}]
+          resources:
+            requests: {cpu: 500m, memory: 768Mi}
+            limits: {cpu: "2", memory: 1Gi}
+          readinessProbe:
+            exec: {command: [pg_isready, -h, 127.0.0.1, -U, postgres]}
+            periodSeconds: 3
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+      volumes:
+        - name: init
+          configMap: {name: pg-migrations}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 2Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: redis, namespace: polls}
+spec:
+  selector: {app: redis}
+  ports: [{name: redis, port: 6379}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: redis, namespace: polls}
+spec:
+  serviceName: redis
+  replicas: 1
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata: {labels: {app: redis}}
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          # Durability as in SIS #3: AOF flushed every second; noeviction, because an evicted
+          # voter could vote twice. --save "": the image also takes RDB snapshots by default
+          # (after 10,000 changes in 60 s), each one a fork; with AOF they add nothing but
+          # latency spikes (README §9.2).
+          args: [--appendonly, "yes", --appendfsync, everysec, --save, "", --maxmemory, 800mb, --maxmemory-policy, noeviction]
+          ports: [{containerPort: 6379}]
+          resources:
+            # Commands run on one thread, but an AOF rewrite forks a child that needs a core of
+            # its own: with a 1-CPU limit the child throttled the main thread (README §9.2).
+            requests: {cpu: "1", memory: 1Gi}
+            limits: {cpu: "2", memory: 1Gi}
+          readinessProbe:
+            exec: {command: [redis-cli, ping]}
+            periodSeconds: 2
+          volumeMounts: [{name: data, mountPath: /data}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: kafka, namespace: polls}
+spec:
+  clusterIP: None # stable per-pod DNS name, which the broker advertises
+  publishNotReadyAddresses: true # the name must resolve while the broker is still starting
+  selector: {app: kafka}
+  ports: [{name: kafka, port: 9092}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: kafka, namespace: polls}
+spec:
+  serviceName: kafka
+  replicas: 1
+  selector: {matchLabels: {app: kafka}}
+  template:
+    metadata: {labels: {app: kafka}}
+    spec:
+      containers:
+        - name: kafka
+          image: apache/kafka:4.1.0
+          env:
+            - {name: CLUSTER_ID, value: MkU3OEVBNTcwNTJENDM2Qk}
+            - {name: KAFKA_NODE_ID, value: "1"}
+            - {name: KAFKA_PROCESS_ROLES, value: "broker,controller"}
+            - {name: KAFKA_LISTENERS, value: "PLAINTEXT://:9092,CONTROLLER://:9093"}
+            - {name: KAFKA_ADVERTISED_LISTENERS, value: "PLAINTEXT://kafka-0.kafka.polls.svc.cluster.local:9092"}
+            - {name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP, value: "PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT"}
+            - {name: KAFKA_CONTROLLER_LISTENER_NAMES, value: CONTROLLER}
+            - {name: KAFKA_CONTROLLER_QUORUM_VOTERS, value: "1@localhost:9093"}
+            - {name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR, value: "1"}
+            - {name: KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR, value: "1"}
+            - {name: KAFKA_TRANSACTION_STATE_LOG_MIN_ISR, value: "1"}
+            - {name: KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS, value: "0"}
+            - {name: KAFKA_AUTO_CREATE_TOPICS_ENABLE, value: "false"}
+            - {name: KAFKA_LOG_DIRS, value: /var/lib/kafka/data}
+            - {name: KAFKA_HEAP_OPTS, value: "-Xms384m -Xmx384m"}
+            # The lab writes millions of events per run; 30 min is enough for any replay.
+            - {name: KAFKA_LOG_RETENTION_MS, value: "1800000"}
+            - {name: KAFKA_LOG_SEGMENT_BYTES, value: "134217728"}
+          ports: [{containerPort: 9092}]
+          resources:
+            requests: {cpu: 500m, memory: 768Mi}
+            limits: {cpu: "2", memory: 1Gi}
+          readinessProbe:
+            exec: {command: [sh, -c, "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]}
+            periodSeconds: 5
+            timeoutSeconds: 10
+            failureThreshold: 30
+          volumeMounts: [{name: data, mountPath: /var/lib/kafka/data}]
+      securityContext: {fsGroup: 1000}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 2Gi}}

@@ -1,0 +1,11 @@
+# Official metrics-server v0.8.0 manifest (unchanged, components.yaml) plus one patch: kind's
+# kubelets use self-signed certificates. HPA reads pod CPU from this server; its 15 s
+# resolution is one of the delays measured in the scale-up timeline.
+resources:
+  - components.yaml
+patches:
+  - target: {kind: Deployment, name: metrics-server, namespace: kube-system}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --kubelet-insecure-tls

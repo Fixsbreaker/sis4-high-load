@@ -1,0 +1,15 @@
+# Applied by scripts/k8s_up.sh with --load-restrictor=LoadRestrictionsNone, because the
+# migrations are the ones of SIS #3 in db/migrations and are not copied.
+namespace: polls
+resources:
+  - namespace.yaml
+  - data.yaml
+  - api.yaml
+configMapGenerator:
+  - name: pg-migrations
+    # run in name order by the postgres image on first start, in database polls_app
+    files:
+      - ../../db/migrations/000_tables.sql
+      - ../../db/migrations/001_baseline.sql
+      - ../../db/migrations/002_indexes.sql
+      - ../../db/migrations/003_partitioning.sql

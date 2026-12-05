@@ -1,0 +1,12 @@
+# One control-plane node and two workers. All three are containers on the same Docker Desktop
+# VM (10 CPUs, 7.7 GiB), so "nodes" separate scheduling and failure domains, not hardware:
+# every node reports all 10 CPUs as allocatable, but the real ceiling is 10 CPUs in total.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: polls
+nodes:
+  - role: control-plane
+  - role: worker
+    labels: {tier: app}
+  - role: worker
+    labels: {tier: app}
