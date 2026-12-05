@@ -1,0 +1,188 @@
+t_s,stage,kind,offered_per_s,ok_per_s,shed,failed,missed,degraded,p50_ms,p95_ms,p99_ms,max_ms
+5,1,vote,300,300,0,0,0,0,6.23,8.39,9.44,23.5
+5,1,read,1500,1499,0,0,0,0,2.73,4.88,5.78,9.7
+10,1,vote,300,300,0,0,0,0,6.24,8.45,9.55,19.1
+10,1,read,1500,1500,0,0,0,0,2.76,4.85,5.64,6.5
+15,1,vote,300,300,0,0,0,0,6.26,8.54,41.21,80.3
+15,1,read,1500,1501,0,0,0,0,2.77,5.11,21.20,46.2
+20,1,vote,300,300,0,0,0,0,6.29,8.43,9.36,20.4
+20,1,read,1500,1500,0,0,0,0,2.79,4.88,5.69,6.5
+25,1,vote,300,300,0,0,0,0,6.26,8.42,9.61,24.3
+25,1,read,1500,1500,0,0,0,0,2.78,4.82,5.69,6.5
+30,1,vote,300,300,0,0,0,0,6.26,8.27,9.45,20.8
+30,1,read,1500,1500,0,0,0,0,2.80,4.80,5.63,7.2
+35,2,vote,600,598,0,0,0,0,4.41,6.99,45.30,73.9
+35,2,read,3000,2998,0,0,0,0,2.78,5.11,39.62,73.9
+40,2,vote,600,600,0,0,0,0,4.37,6.62,8.73,23.8
+40,2,read,3000,3000,0,0,0,0,2.77,4.88,5.80,7.7
+45,2,vote,600,601,0,0,0,0,4.39,6.75,11.02,28.2
+45,2,read,3000,3000,0,0,0,0,2.76,4.90,5.81,7.3
+50,2,vote,600,600,0,0,0,0,4.44,7.35,50.60,101.1
+50,2,read,3000,3001,0,0,0,0,2.79,5.23,53.38,99.9
+55,2,vote,600,598,0,0,0,0,4.34,6.76,8.59,18.4
+55,2,read,3000,2999,0,0,0,0,2.74,4.89,5.82,8.7
+60,2,vote,600,602,0,0,0,0,4.40,6.88,11.29,27.3
+60,2,read,3000,3001,0,0,0,0,2.71,4.91,5.88,8.6
+65,3,vote,900,898,0,0,0,0,3.80,6.38,9.16,22.3
+65,3,read,4500,4496,0,0,0,0,2.39,4.61,5.60,7.3
+70,3,vote,900,900,0,0,0,0,3.80,6.94,44.64,78.8
+70,3,read,4500,4499,0,0,0,0,2.35,4.79,24.12,49.6
+75,3,vote,900,899,0,0,0,0,3.81,6.37,12.45,32.6
+75,3,read,4500,4502,0,0,0,0,2.40,4.60,5.60,10.9
+80,3,vote,900,900,0,0,0,0,3.79,6.50,13.28,32.8
+80,3,read,4500,4499,0,0,0,0,2.36,4.59,5.63,13.3
+85,3,vote,900,901,0,0,0,0,3.81,6.31,11.81,24.4
+85,3,read,4500,4500,0,0,0,0,2.41,4.58,5.53,7.6
+90,3,vote,900,899,0,0,0,0,3.83,7.45,63.14,80.0
+90,3,read,4500,4501,0,0,0,0,2.41,4.97,46.13,79.8
+95,4,vote,1200,1202,0,0,0,0,3.42,6.28,11.85,29.3
+95,4,read,6000,5997,0,0,0,0,2.29,4.53,5.63,8.5
+100,4,vote,1200,1198,0,0,0,0,3.41,6.19,8.85,21.8
+100,4,read,6000,5999,0,0,0,0,2.30,4.54,5.60,8.4
+105,4,vote,1200,1201,0,0,0,0,3.54,12.18,94.17,142.7
+105,4,read,6000,6001,0,0,0,0,2.43,5.67,72.37,135.9
+110,4,vote,1200,1198,0,0,0,0,3.42,6.22,11.68,31.4
+110,4,read,6000,6001,0,0,0,0,2.30,4.55,5.55,8.2
+115,4,vote,1200,1201,0,0,0,0,3.46,6.40,11.35,25.7
+115,4,read,6000,5999,0,0,0,0,2.35,4.59,5.65,8.5
+120,4,vote,1200,1192,0,0,0,0,3.62,21.24,84.24,111.1
+120,4,read,6000,5953,0,0,0,0,2.46,12.06,76.83,135.3
+  t=125s vote last failure: Post "http://polls-api:8080/v1/polls/aae5a28d-3fe0-4114-95a9-39caf4761db8/vote": read tcp 10.244.0.8:38462->10.96.40.207:8080: read: connection reset by peer
+125,5,vote,1500,1137,926,759,0,0,3.72,55.13,169.07,1199.0
+  t=125s read last failure: Get "http://polls-api:8080/v1/polls/a0e8dd5e-b579-4801-b04c-cd4504c747ba": dial tcp 10.96.40.207:8080: connect: connection reset by peer
+125,5,read,7500,6450,445,63,2781,3924,2.67,737.16,916.91,1098.9
+  t=130s vote last failure: Post "http://polls-api:8080/v1/polls/3e259e5a-9ab2-4bbc-91b1-7f989e9e2a32/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+130,5,vote,1500,701,0,3365,0,0,4.36,275.93,319.53,338.7
+130,5,read,7500,3424,311,18157,99,0,2.90,286.91,318.21,336.5
+  t=130s read last failure: Get "http://polls-api:8080/v1/polls/1f0c515d-3cf4-4455-a146-f67e2c33d9e3": dial tcp 10.96.40.207:8080: connect: connection refused
+135,5,vote,1500,0,0,8277,0,0,0.00,0.00,0.00,0.0
+135,5,read,7500,0,0,36724,4645,0,0.00,0.00,0.00,0.0
+  t=135s vote last failure: Post "http://polls-api:8080/v1/polls/743cdb25-5d90-4a30-9a77-381ebcbe1458/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=135s read last failure: Get "http://polls-api:8080/v1/polls/b835a3bc-e676-4221-b0ab-5b63bb371ce9": dial tcp 10.96.40.207:8080: connect: connection refused
+140,5,vote,1500,546,0,4786,0,0,3.45,22.81,54.54,1908.5
+  t=140s vote last failure: Post "http://polls-api:8080/v1/polls/8e526338-ee17-4dfb-b700-10b1936c4b57/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+140,5,read,7500,2738,0,23935,0,0,2.26,19.95,57.26,1922.1
+  t=140s read last failure: Get "http://polls-api:8080/v1/polls/f434c014-a246-4efc-b2e9-023187984934": dial tcp 10.96.40.207:8080: connect: connection refused
+145,5,vote,1500,110,740,6063,0,0,11.14,254.81,270.83,296.1
+  t=145s vote last failure: Post "http://polls-api:8080/v1/polls/399ae667-5630-4034-ba6c-bd21e095afd9/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+145,5,read,7500,1221,312,30196,0,4203,3.21,159.47,216.32,300.0
+  t=145s read last failure: Get "http://polls-api:8080/v1/polls/92ad7e01-49c6-42c4-8677-20b7f3b0f798": dial tcp 10.96.40.207:8080: connect: connection refused
+150,5,vote,1500,0,0,7647,0,0,0.00,0.00,0.00,0.0
+150,5,read,7500,0,0,38357,0,0,0.00,0.00,0.00,0.0
+  t=150s vote last failure: Post "http://polls-api:8080/v1/polls/f986bf09-7d87-43d4-a650-1dfdeef7574d/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=150s read last failure: Get "http://polls-api:8080/v1/polls/ff4d4e3d-3260-4ae8-ba19-75230bb7b2ef": dial tcp 10.96.40.207:8080: connect: connection refused
+155,6,vote,1800,0,0,9002,0,0,0.00,0.00,0.00,0.0
+155,6,read,9000,0,0,45008,0,0,0.00,0.00,0.00,0.0
+  t=155s vote last failure: Post "http://polls-api:8080/v1/polls/d1917642-f627-4fe7-ad70-806d61f3e835/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=155s read last failure: Get "http://polls-api:8080/v1/polls/3952f9e4-a2fd-4675-b389-c95bb4e02e31": dial tcp 10.96.40.207:8080: connect: connection refused
+160,6,vote,1800,0,0,8998,0,0,0.00,0.00,0.00,0.0
+160,6,read,9000,0,0,45007,0,0,0.00,0.00,0.00,0.0
+  t=160s vote last failure: Post "http://polls-api:8080/v1/polls/37b91eee-63bc-43ba-8c97-51b3026212f2/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=160s read last failure: Get "http://polls-api:8080/v1/polls/f06089af-3323-48b2-b0c0-047806aba521": dial tcp 10.96.40.207:8080: connect: connection refused
+165,6,vote,1800,1116,0,3404,0,0,3.30,14.10,44.77,812.4
+  t=165s vote last failure: Post "http://polls-api:8080/v1/polls/65ea3611-6dae-4d86-bda3-fcb847f0d974/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+165,6,read,9000,5598,0,17004,0,0,2.15,9.99,49.82,94.6
+  t=165s read last failure: Get "http://polls-api:8080/v1/polls/a0e8dd5e-b579-4801-b04c-cd4504c747ba": dial tcp 10.96.40.207:8080: connect: connection refused
+170,6,vote,1800,1801,0,0,0,0,3.22,7.83,17.85,27.2
+170,6,read,9000,8998,0,0,0,0,2.00,4.70,8.17,31.1
+175,6,vote,1800,1803,0,0,0,0,3.20,6.86,13.20,25.5
+175,6,read,9000,9004,0,0,0,0,2.02,4.44,5.70,10.5
+  t=180s vote last failure: Post "http://polls-api:8080/v1/polls/111a0d34-15c8-4476-9893-c554effb9834/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+180,6,vote,1800,688,3614,1513,0,0,3.52,132.33,154.59,188.6
+180,6,read,9000,6929,617,7464,0,18621,2.31,18.21,133.81,249.8
+  t=180s read last failure: Get "http://polls-api:8080/v1/polls/2206b0b5-e6d6-4212-b687-c7f602125876": dial tcp 10.96.40.207:8080: connect: connection refused
+185,7,vote,2100,0,0,10917,0,0,0.00,0.00,0.00,0.0
+185,7,read,10500,0,0,39012,15662,0,0.00,0.00,0.00,0.0
+  t=185s vote last failure: Post "http://polls-api:8080/v1/polls/ed3ca4db-29bc-4ad8-9b73-257104aff10b/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=185s read last failure: Get "http://polls-api:8080/v1/polls/faf0d72e-c6f1-4da6-8afd-792352d96d3a": dial tcp 10.96.40.207:8080: connect: connection refused
+190,7,vote,2100,0,0,10511,0,0,0.00,0.00,0.00,0.0
+  t=190s vote last failure: Post "http://polls-api:8080/v1/polls/1206789d-1257-4d6c-9c09-5d884f45e470/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=190s read last failure: Get "http://polls-api:8080/v1/polls/709b9731-d94d-461b-9cb0-f5900a5790fa": dial tcp 10.96.40.207:8080: connect: connection refused
+190,7,read,10500,0,0,52550,0,0,0.00,0.00,0.00,0.0
+195,7,vote,2100,0,0,10500,0,0,0.00,0.00,0.00,0.0
+195,7,read,10500,0,0,52502,0,0,0.00,0.00,0.00,0.0
+  t=195s vote last failure: Post "http://polls-api:8080/v1/polls/b95edd3c-c6bb-4cbc-8a79-fa0982bb76f9/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=195s read last failure: Get "http://polls-api:8080/v1/polls/b4396f5d-3807-463f-a630-95bba4443b49": dial tcp 10.96.40.207:8080: connect: connection refused
+200,7,vote,2100,0,0,10500,0,0,0.00,0.00,0.00,0.0
+200,7,read,10500,0,0,52499,0,0,0.00,0.00,0.00,0.0
+  t=200s vote last failure: Post "http://polls-api:8080/v1/polls/0f042455-f177-4af9-905b-612b263f7734/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=200s read last failure: Get "http://polls-api:8080/v1/polls/ea221906-fec4-4298-a0d5-99c414523b0b": dial tcp 10.96.40.207:8080: connect: connection refused
+205,7,vote,2100,0,0,10500,0,0,0.00,0.00,0.00,0.0
+205,7,read,10500,0,0,52500,0,0,0.00,0.00,0.00,0.0
+  t=205s vote last failure: Post "http://polls-api:8080/v1/polls/797de804-a13e-43c9-a44f-820d381fc81a/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=205s read last failure: Get "http://polls-api:8080/v1/polls/9993dcd9-4e77-455b-b3c2-5ba02551cf68": dial tcp 10.96.40.207:8080: connect: connection refused
+210,7,vote,2100,0,0,10499,0,0,0.00,0.00,0.00,0.0
+210,7,read,10500,0,0,52501,0,0,0.00,0.00,0.00,0.0
+  t=210s vote last failure: Post "http://polls-api:8080/v1/polls/2d0ddcfa-78fe-4a95-b2c4-e6fcfd9d7c92/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=210s read last failure: Get "http://polls-api:8080/v1/polls/73f15032-3032-4a05-b60c-1ccf765ebd55": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=215s vote last failure: Post "http://polls-api:8080/v1/polls/b88a0efe-2fa5-40e6-85f3-8d06c8a1ad14/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=215s read last failure: Get "http://polls-api:8080/v1/polls/751160bd-8b03-477d-8f48-8cd706af3c18": dial tcp 10.96.40.207:8080: connect: connection refused
+215,8,vote,2400,0,0,11995,0,0,0.00,0.00,0.00,0.0
+215,8,read,12000,0,0,59976,0,0,0.00,0.00,0.00,0.0
+220,8,vote,2400,0,0,12000,0,0,0.00,0.00,0.00,0.0
+220,8,read,12000,0,0,59998,0,0,0.00,0.00,0.00,0.0
+  t=220s vote last failure: Post "http://polls-api:8080/v1/polls/1e785bb6-b1a4-4d66-9e86-cbe46e5e9656/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=220s read last failure: Get "http://polls-api:8080/v1/polls/2040e53b-9c9b-4cac-a4b6-c51aa7814b3d": dial tcp 10.96.40.207:8080: connect: connection refused
+225,8,vote,2400,0,0,11926,0,0,0.00,0.00,0.00,0.0
+225,8,read,12000,1,0,59632,0,0,7.96,946.04,946.04,946.0
+  t=225s vote last failure: Post "http://polls-api:8080/v1/polls/f0f9b9c8-ac6d-4ae3-8729-4482dfcafcde/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=225s read last failure: Get "http://polls-api:8080/v1/polls/40d8f360-7feb-4900-81d6-bb152ffe3194": dial tcp 10.96.40.207:8080: connect: connection refused
+230,8,vote,2400,2412,0,0,0,0,19.41,80.38,96.35,126.6
+230,8,read,12000,11397,3396,0,0,0,13.33,84.64,130.43,196.4
+235,8,vote,2400,1378,5079,0,0,0,5.58,33.64,303.04,365.6
+235,8,read,12000,11951,0,0,0,25819,2.76,52.39,125.43,258.9
+240,8,vote,2400,2408,0,0,0,0,11.86,57.45,71.85,94.7
+240,8,read,12000,12023,106,0,0,0,7.91,58.63,75.80,114.4
+245,9,vote,2700,772,9641,0,0,0,43.97,166.49,197.29,216.1
+245,9,read,13500,12892,3026,0,0,49522,3.19,77.19,134.20,238.5
+250,9,vote,2700,168,6980,4789,0,0,12.98,113.59,229.28,238.8
+  t=250s vote last failure: Post "http://polls-api:8080/v1/polls/7e859833-fe1c-4b37-88c8-790fe16a8db3/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+250,9,read,13500,7775,360,16629,7663,34941,2.62,73.50,125.07,226.5
+  t=250s read last failure: Get "http://polls-api:8080/v1/polls/1e51e07a-5cde-4838-a71b-08b958322ddf": dial tcp 10.96.40.207:8080: connect: connection refused
+255,9,vote,2700,0,0,14392,0,0,0.00,0.00,0.00,0.0
+255,9,read,13500,0,0,59637,11833,0,0.00,0.00,0.00,0.0
+  t=255s vote last failure: Post "http://polls-api:8080/v1/polls/1486b6cf-b97a-474f-ae50-9601cfabfc7a/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=255s read last failure: Get "http://polls-api:8080/v1/polls/8b929b85-176c-45a5-84eb-f7d5a24b3473": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=260s vote last failure: Post "http://polls-api:8080/v1/polls/683f0bb7-a496-45b8-a4d3-e724f28ffe2a/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=260s read last failure: Get "http://polls-api:8080/v1/polls/db672a93-537b-4076-baf3-dbf8c6e468fa": dial tcp 10.96.40.207:8080: connect: connection refused
+260,9,vote,2700,0,0,13498,0,0,0.00,0.00,0.00,0.0
+260,9,read,13500,0,0,67490,0,0,0.00,0.00,0.00,0.0
+265,9,vote,2700,0,0,13502,0,0,0.00,0.00,0.00,0.0
+265,9,read,13500,0,0,67513,0,0,0.00,0.00,0.00,0.0
+  t=265s vote last failure: Post "http://polls-api:8080/v1/polls/515f6d53-6d26-4a5d-830d-da6196c3d405/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=265s read last failure: Get "http://polls-api:8080/v1/polls/1529ff30-cb1a-4c9d-bbf7-2a7edb23ab27": dial tcp 10.96.40.207:8080: connect: connection refused
+270,9,vote,2700,0,0,13496,0,0,0.00,0.00,0.00,0.0
+270,9,read,13500,0,0,67479,0,0,0.00,0.00,0.00,0.0
+  t=270s vote last failure: Post "http://polls-api:8080/v1/polls/288f2e30-d849-4204-83fe-3fefb4a2206c/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=270s read last failure: Get "http://polls-api:8080/v1/polls/815c54b1-3f15-40b9-a03b-c6acebbdfb07": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=275s vote last failure: Post "http://polls-api:8080/v1/polls/3072821e-b434-4a27-a3e7-919ba911f109/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=275s read last failure: Get "http://polls-api:8080/v1/polls/bf182d6f-db18-4de7-b1c6-a22f4a039858": dial tcp 10.96.40.207:8080: connect: connection refused
+275,10,vote,3000,0,0,14994,0,0,0.00,0.00,0.00,0.0
+275,10,read,15000,0,0,74922,0,0,0.00,0.00,0.00,0.0
+280,10,vote,3000,0,0,15002,0,0,0.00,0.00,0.00,0.0
+280,10,read,15000,0,0,75042,0,0,0.00,0.00,0.00,0.0
+  t=280s vote last failure: Post "http://polls-api:8080/v1/polls/447d1d0e-76d1-452d-9356-44608b34652b/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=280s read last failure: Get "http://polls-api:8080/v1/polls/b93d1be5-e128-44d2-ae89-144782b6b081": dial tcp 10.96.40.207:8080: connect: connection refused
+285,10,vote,3000,0,0,15003,0,0,0.00,0.00,0.00,0.0
+285,10,read,15000,0,0,75006,0,0,0.00,0.00,0.00,0.0
+  t=285s vote last failure: Post "http://polls-api:8080/v1/polls/8787f645-2389-4895-8a1d-5d0249944771/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=285s read last failure: Get "http://polls-api:8080/v1/polls/c82c2128-ba2e-4ca7-ad9f-ae81bbc2eec7": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=290s vote last failure: Post "http://polls-api:8080/v1/polls/4e51cf86-d5d2-42d9-8f0b-66857a0a40b5/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=290s read last failure: Get "http://polls-api:8080/v1/polls/d1f77aa5-b208-4893-810e-b92508da0c1c": dial tcp 10.96.40.207:8080: connect: connection refused
+290,10,vote,3000,0,0,15000,0,0,0.00,0.00,0.00,0.0
+290,10,read,15000,0,0,75009,0,0,0.00,0.00,0.00,0.0
+295,10,vote,3000,0,0,14992,0,0,0.00,0.00,0.00,0.0
+295,10,read,15000,0,0,74956,0,0,0.00,0.00,0.00,0.0
+  t=295s vote last failure: Post "http://polls-api:8080/v1/polls/d6fa3a0d-cfb1-4878-b7bf-a085f184c2cd/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=295s read last failure: Get "http://polls-api:8080/v1/polls/602b99ca-e86e-4cc8-9cf8-6bf456473409": dial tcp 10.96.40.207:8080: connect: connection refused
+300,10,vote,3000,0,0,15006,0,0,0.00,0.00,0.00,0.0
+300,10,read,15000,0,0,75044,0,0,0.00,0.00,0.00,0.0
+  t=300s vote last failure: Post "http://polls-api:8080/v1/polls/87ed9d7d-9d4a-4ab9-8937-d6c1fda6d492/vote": dial tcp 10.96.40.207:8080: connect: connection refused
+  t=300s read last failure: Get "http://polls-api:8080/v1/polls/92c8905e-3c77-440b-aed6-d0f82e3f05b5": dial tcp 10.96.40.207:8080: connect: connection refused
+# summary over the whole run
+# votes ok=165139 shed(503)=26980 failed=302859 missed=0 degraded=0  550/s  p50=4.15 ms  p95=48.04 ms  p99=124.89 ms  max=1908.5 ms
+#       last failure: Post "http://polls-api:8080/v1/polls/e967035d-99ba-4b3c-bb16-c51edfd5d526/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+# reads ok=951735 shed(503)=8573 failed=1471919 missed=42683 degraded=137030  3172/s  p50=2.61 ms  p95=45.84 ms  p99=130.07 ms  max=1922.1 ms
+#       last failure: Get "http://polls-api:8080/v1/polls/88f6e4d8-1350-4ac7-ac46-544924bf8393": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+# PostgreSQL: 165161 vote rows, counters sum 165161, acknowledged by the service 165139; checked 0.2 s after the load ended
+# OK: no acknowledged vote is missing

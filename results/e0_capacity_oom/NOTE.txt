@@ -1,0 +1,1 @@
+API memory limit 128Mi, no GOMEMLIMIT, bulkheads 512 reads/256 votes, no connection cap, client opened unlimited connections. The pod was OOMKilled 4 times (kubectl: lastState OOMKilled, exit 137).

@@ -1,0 +1,1 @@
+Run before README §9.2 fix: Redis had RDB snapshots on (image default) besides AOF, a 1-CPU limit and 400 MB maxmemory; 84 forks by the end. Kept as evidence of the Redis fork spikes.

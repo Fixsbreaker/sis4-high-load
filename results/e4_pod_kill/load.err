@@ -1,0 +1,1 @@
+  t=35s vote last failure: Post "http://polls-api:8080/v1/polls/500a4c16-c40d-449e-9ba6-7f130dea25ec/vote": http: server closed idle connection

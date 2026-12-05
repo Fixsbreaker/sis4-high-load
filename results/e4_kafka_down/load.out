@@ -1,0 +1,63 @@
+# began 1796417469
+t_s,stage,kind,offered_per_s,ok_per_s,shed,failed,missed,degraded,p50_ms,p95_ms,p99_ms,max_ms
+5,1,vote,3000,2997,0,0,0,0,2.22,6.11,18.54,32.7
+5,1,read,15000,14994,0,0,0,0,1.56,3.59,5.37,14.8
+10,1,vote,3000,3002,0,0,0,0,2.23,7.92,23.11,50.0
+10,1,read,15000,15006,0,0,0,0,1.54,3.62,6.98,36.3
+15,1,vote,3000,3000,0,0,0,0,2.20,5.62,17.12,33.1
+15,1,read,15000,14999,0,0,0,0,1.52,3.29,4.79,14.1
+20,1,vote,3000,2999,0,0,0,0,2.24,6.12,18.76,35.7
+20,1,read,15000,15001,0,0,0,0,1.53,3.29,5.07,18.2
+25,1,vote,3000,3001,0,0,0,0,2.22,5.94,21.18,37.2
+25,1,read,15000,15000,0,0,0,0,1.53,3.29,4.85,10.1
+30,1,vote,3000,2770,893,0,0,0,2.23,6.53,18.98,31.8
+30,1,read,15000,15000,0,0,0,0,1.55,3.36,5.15,12.6
+  t=35s vote last failure: Post "http://polls-api:8080/v1/polls/c8ead0f1-8242-4b1e-85c5-ac2c9ca00ca4/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+35,1,vote,3000,0,15003,192,0,0,0.00,0.00,0.00,0.0
+35,1,read,15000,14997,0,0,0,0,1.64,3.28,4.78,11.4
+40,1,vote,3000,0,14805,192,0,0,0.00,0.00,0.00,0.0
+  t=40s vote last failure: Post "http://polls-api:8080/v1/polls/2ac133cd-1183-4c2d-bc89-ae50eeb1c0d3/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+40,1,read,15000,15000,0,0,0,0,1.66,3.39,5.24,19.2
+45,1,vote,3000,0,14809,109,0,0,0.00,0.00,0.00,0.0
+  t=45s vote last failure: Post "http://polls-api:8080/v1/polls/52368df1-bf33-4d99-aa31-84486288ec40/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+45,1,read,15000,14994,0,0,0,0,1.66,3.31,4.86,11.8
+50,1,vote,3000,0,14873,83,0,0,0.00,0.00,0.00,0.0
+  t=50s vote last failure: Post "http://polls-api:8080/v1/polls/39ec3670-ea9a-45f1-956d-09c2ceb0f7d7/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+50,1,read,15000,15004,0,0,0,0,1.65,3.31,5.34,11.0
+55,1,vote,3000,0,14937,192,0,0,0.00,0.00,0.00,0.0
+  t=55s vote last failure: Post "http://polls-api:8080/v1/polls/e2447ccf-548d-4f9c-b773-b1409ff2d20b/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+55,1,read,15000,14998,0,0,0,0,1.64,3.24,4.71,13.1
+60,1,vote,3000,0,14804,192,0,0,0.00,0.00,0.00,0.0
+  t=60s vote last failure: Post "http://polls-api:8080/v1/polls/22171214-0247-4725-bb16-fcc1f2d89a8c/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+60,1,read,15000,15001,0,0,0,0,1.66,3.33,4.87,9.8
+65,1,vote,3000,0,14809,0,0,0,0.00,0.00,0.00,0.0
+65,1,read,15000,15001,0,0,0,0,1.71,3.57,5.19,10.8
+70,1,vote,3000,916,10456,192,0,0,19.32,64.71,72.62,88.7
+  t=70s vote last failure: Post "http://polls-api:8080/v1/polls/4fd71505-2818-4646-aed3-732651796bee/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+70,1,read,15000,15001,0,0,0,0,1.75,3.87,6.88,22.9
+75,1,vote,3000,3004,6,0,0,0,3.17,35.01,48.20,56.8
+75,1,read,15000,15003,0,0,0,0,1.65,3.72,6.29,21.1
+80,1,vote,3000,2999,0,0,0,0,2.25,7.87,26.60,41.3
+80,1,read,15000,15000,0,0,0,0,1.54,3.14,4.61,19.9
+85,1,vote,3000,3000,0,0,0,0,2.24,8.49,23.48,38.7
+85,1,read,15000,14998,0,0,0,0,1.54,3.44,7.74,20.8
+90,1,vote,3000,3000,0,0,0,0,2.25,7.29,23.83,37.4
+90,1,read,15000,15002,0,0,0,0,1.56,3.39,5.92,22.5
+95,1,vote,3000,2999,0,0,0,0,2.21,6.56,19.61,32.5
+95,1,read,15000,15000,0,0,0,0,1.53,3.17,6.56,25.8
+100,1,vote,3000,3001,0,0,0,0,2.18,6.17,22.94,39.5
+100,1,read,15000,15000,0,0,0,0,1.52,3.14,5.64,23.6
+105,1,vote,3000,2999,0,0,0,0,2.13,5.18,18.60,34.4
+105,1,read,15000,14998,0,0,0,0,1.51,3.01,4.44,12.1
+110,1,vote,3000,3000,0,0,0,0,2.16,5.48,24.92,39.9
+110,1,read,15000,15003,0,0,0,0,1.53,3.05,4.43,12.5
+115,1,vote,3000,3001,0,0,0,0,2.15,5.25,21.36,36.9
+115,1,read,15000,14999,0,0,0,0,1.51,2.95,4.26,14.1
+120,1,vote,3000,2999,0,0,0,0,2.16,5.95,24.15,49.1
+120,1,read,15000,15001,0,0,0,0,1.52,3.02,4.35,9.0
+# summary over the whole run
+# votes ok=243465 shed(503)=115395 failed=1152 missed=0 degraded=0  2029/s  p50=2.25 ms  p95=11.01 ms  p99=34.84 ms  max=88.7 ms
+#       last failure: Post "http://polls-api:8080/v1/polls/4fd71505-2818-4646-aed3-732651796bee/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+# reads ok=1800075 shed(503)=0 failed=0 missed=0 degraded=0  15001/s  p50=1.57 ms  p95=3.33 ms  p99=5.21 ms  max=36.3 ms
+# PostgreSQL: 243465 vote rows, counters sum 243465, acknowledged by the service 243465; checked 0.4 s after the load ended
+# OK: no acknowledged vote is missing

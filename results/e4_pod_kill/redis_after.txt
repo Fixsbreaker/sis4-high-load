@@ -1,0 +1,11 @@
+rdb_saves:0
+aof_rewrites:76
+aof_rewrites_consecutive_failures:0
+total_commands_processed:248222705
+latest_fork_usec:1067
+total_forks:76
+used_memory:18567472
+used_cpu_sys:825.725130
+used_cpu_user:761.261815
+used_cpu_sys_main_thread:823.854233
+used_cpu_user_main_thread:758.278632

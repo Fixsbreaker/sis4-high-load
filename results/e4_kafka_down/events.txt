@@ -1,0 +1,3 @@
+1796417498 kafka scaled to 0
+1796417529 kafka scaled to 1
+1796417534 kafka ready

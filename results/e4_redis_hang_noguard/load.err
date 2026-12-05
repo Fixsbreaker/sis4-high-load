@@ -1,0 +1,4 @@
+  t=35s vote last failure: Post "http://polls-api:8080/v1/polls/38a4d6b3-0e4a-4078-af3a-698f28595db0/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+  t=35s read last failure: Get "http://polls-api:8080/v1/polls/34241adb-b26d-460d-9a55-ec71e12a50bb": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+  t=40s vote last failure: Post "http://polls-api:8080/v1/polls/fee4da6e-e81f-4849-aafa-77b55094d7f8/vote": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+  t=40s read last failure: Get "http://polls-api:8080/v1/polls/c96ed75a-edf1-46df-bf57-bdf6047a0b20": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
