@@ -1,0 +1,114 @@
+# SIS #3 database lab. Every container has a fixed CPU and memory limit, so results do not
+# depend on what else the host is doing with its spare cores, and so that adding a replica
+# really adds capacity instead of sharing the same CPUs.
+# Trust authentication is acceptable only because the ports are bound to 127.0.0.1.
+name: polls-sis3
+
+services:
+  primary:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: [postgres, "-c", "listen_addresses=*", "-c", "shared_buffers=512MB", "-c", "effective_cache_size=1536MB", "-c", "work_mem=8MB", "-c", "maintenance_work_mem=256MB", "-c", "random_page_cost=1.1", "-c", "max_connections=100", "-c", "wal_level=replica", "-c", "max_wal_senders=5", "-c", "max_wal_size=4GB", "-c", "checkpoint_timeout=15min", "-c", "track_io_timing=on", "-c", "jit=off"]
+    ports: ["127.0.0.1:55432:5432"]
+    cpuset: "0,1"
+    mem_limit: 3g
+    shm_size: 1g
+    volumes:
+      - primary-data:/var/lib/postgresql/data
+      - ./deploy/primary-init.sh:/docker-entrypoint-initdb.d/primary-init.sh:ro
+      - ./db:/db:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres]
+      interval: 2s
+      retries: 60
+
+  replica:
+    image: postgres:16-alpine
+    profiles: [replica]
+    user: postgres
+    entrypoint: [sh, /replica-entrypoint.sh]
+    command: [postgres, "-c", "listen_addresses=*", "-c", "shared_buffers=512MB", "-c", "effective_cache_size=1536MB", "-c", "work_mem=8MB", "-c", "maintenance_work_mem=256MB", "-c", "random_page_cost=1.1", "-c", "max_connections=100", "-c", "wal_level=replica", "-c", "hot_standby_feedback=on", "-c", "max_wal_senders=5", "-c", "max_wal_size=4GB", "-c", "checkpoint_timeout=15min", "-c", "track_io_timing=on", "-c", "jit=off"]
+    ports: ["127.0.0.1:55433:5432"]
+    cpuset: "2,3"
+    mem_limit: 3g
+    shm_size: 1g
+    depends_on:
+      primary: {condition: service_healthy}
+    volumes:
+      - replica-data:/var/lib/postgresql/data
+      - ./deploy/replica-entrypoint.sh:/replica-entrypoint.sh:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres]
+      interval: 2s
+      retries: 300
+
+  pgbouncer:
+    image: edoburu/pgbouncer@sha256:8638aa563607256d3c7440437534195f1066a92b68015d89ae9d6b935b444a6d
+    profiles: [pooler]
+    entrypoint: [pgbouncer, /etc/pgbouncer/pgbouncer.ini]
+    ports: ["127.0.0.1:56432:6432"]
+    cpuset: "4"
+    mem_limit: 256m
+    ulimits:
+      nofile: 8192
+    depends_on:
+      primary: {condition: service_healthy}
+    volumes:
+      - ./deploy/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro
+      - ./deploy/userlist.txt:/etc/pgbouncer/userlist.txt:ro
+
+  # The live poll state of SIS #1. Every write is appended to a file that is flushed once per
+  # second, so a restart keeps the voters. noeviction: losing a voter would allow a 2nd vote.
+  redis:
+    image: redis:7-alpine
+    profiles: [app]
+    command: [redis-server, --appendonly, "yes", --appendfsync, everysec, --maxmemory-policy, noeviction]
+    ports: ["127.0.0.1:56379:6379"]
+    cpuset: "5"
+    mem_limit: 512m
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 1s
+      retries: 60
+
+  # One broker in KRaft mode (no ZooKeeper). INTERNAL is for commands run inside the
+  # container, EXTERNAL for the service and the worker on the host.
+  kafka:
+    image: apache/kafka:4.1.0
+    profiles: [app]
+    ports: ["127.0.0.1:59092:9092"]
+    cpuset: "6,7"
+    mem_limit: 1g
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: EXTERNAL://:9092,INTERNAL://:19092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: EXTERNAL://127.0.0.1:59092,INTERNAL://localhost:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: EXTERNAL:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms384m -Xmx384m
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: [CMD-SHELL, /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:19092 >/dev/null 2>&1]
+      interval: 3s
+      timeout: 10s
+      retries: 60
+
+volumes:
+  redis-data:
+  kafka-data:
+  primary-data:
+  replica-data:

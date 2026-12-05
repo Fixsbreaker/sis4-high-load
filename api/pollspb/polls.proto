@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package polls.v1;
+
+option go_package = "polls-service/api/pollspb;pollspb";
+
+// PollService defines the binary gRPC / HTTP-2 protocol interface for Polls & Voting (T8).
+service PollService {
+  // CreatePoll creates a new poll with 2..10 options and an expiration timestamp.
+  rpc CreatePoll(CreatePollRequest) returns (CreatePollResponse);
+
+  // CastVote records a user's vote atomically (1 vote per user per poll, idempotent on same option).
+  rpc CastVote(CastVoteRequest) returns (CastVoteResponse);
+
+  // GetPoll retrieves poll metadata, option counters, and whether the requesting user has voted.
+  rpc GetPoll(GetPollRequest) returns (GetPollResponse);
+
+  // ClosePoll allows the creator to manually transition the poll to completed status.
+  rpc ClosePoll(ClosePollRequest) returns (ClosePollResponse);
+}
+
+message PollOptionProto {
+  int32 option_id = 1;
+  string text = 2;
+  int32 position = 3;
+  int64 vote_count = 4;
+}
+
+message CreatePollRequest {
+  string idempotency_key = 1;
+  string creator_id = 2;
+  string title = 3;
+  repeated string options = 4;
+  int64 expires_at_unix = 5;
+}
+
+message CreatePollResponse {
+  string poll_id = 1;
+  string title = 2;
+  string status = 3;
+  int64 expires_at_unix = 4;
+  repeated PollOptionProto options = 5;
+}
+
+message CastVoteRequest {
+  string idempotency_key = 1;
+  string poll_id = 2;
+  string user_id = 3;
+  int32 option_id = 4;
+}
+
+message CastVoteResponse {
+  string poll_id = 1;
+  int32 option_id = 2;
+  int64 total_votes = 3;
+  bool idempotent_hit = 4;
+  repeated PollOptionProto options = 5;
+}
+
+message GetPollRequest {
+  string poll_id = 1;
+  string user_id = 2;
+}
+
+message GetPollResponse {
+  string poll_id = 1;
+  string title = 2;
+  string status = 3;
+  int64 expires_at_unix = 4;
+  int64 total_votes = 5;
+  bool has_voted = 6;
+  int32 user_voted_option_id = 7;
+  repeated PollOptionProto options = 8;
+}
+
+message ClosePollRequest {
+  string poll_id = 1;
+  string user_id = 2;
+}
+
+message ClosePollResponse {
+  string poll_id = 1;
+  string status = 2;
+}
